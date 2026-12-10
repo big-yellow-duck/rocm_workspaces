@@ -1,3 +1,4 @@
-# pixi environments
-.pixi/*
-!.pixi/config.toml
+/gfx1151/aiter/
+/gfx1151/vllm/
+/gfx1152/00vectoradd/
+/gfx1201/vllm/

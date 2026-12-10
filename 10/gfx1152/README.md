@@ -1,34 +1,19 @@
-# ROCm 10 / gfx1152 PyTorch workspace
+# gfx1152 GPU checks
 
-Native Pixi environment for AMD Radeon 860M (`gfx1152`), matching the
-other GPU workspaces: Python 3.12, ROCm 10.1.0, AMD PyTorch 2.13.0,
-GCC 14, and development tools. GPU kernel packages target gfx1152.
-
-From the repository root:
+Copy and install a gfx1152 profile using the [portable setup guide](../README.md).
+From the copied profile, run:
 
 ```bash
-cd 10/gfx1152
-pixi install --locked
-ln -sfn .pixi/envs/default .venv
-pixi run check-smi
-pixi run check-torch
-pixi run smoke
+pixi run --locked check-smi
+pixi run --locked check-torch
+pixi run --locked smoke
 ```
-
-Use `pixi run` or `pixi shell` to activate SDK, compiler, library, and
-SDK-provided AMD SMI paths. The optional `.venv` link supports editors;
-tasks use the activated Python directly. The host must provide an AMD GPU
-driver and access to `/dev/kfd` and the GPU render node. No architecture
-override is required. The SDK is installed inside the environment.
 
 `smoke` checks the actual gfx1152 architecture, FP32 matrix multiplication
 against a CPU reference, and autograd gradients. It then runs 2048×2048
 GPU matrix multiplication for approximately 15 seconds while sampling
 AMD SMI usage, power, and temperature. Unsupported telemetry fields may
 appear as N/A; command failures fail the smoke check.
-
-This workspace sets up PyTorch and build tools. It does not install vLLM.
-Local environments, editor links, and logs are ignored by Git.
 
 ## Verified on 2026-10-07
 

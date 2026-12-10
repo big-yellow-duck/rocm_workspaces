@@ -1,17 +1,54 @@
-# ROCm 10 workspaces
+# Portable ROCm 10 profiles
 
-Use the workspace matching your GPU:
+Use the profile for the GPU and Python version your application needs.
+Each profile contains a Pixi manifest, a lockfile, and ROCm helpers under
+`.rocm/`. GPU checks require a host AMD driver and read/write access to
+`/dev/kfd` and the DRM render nodes. The setup uses Pixi 0.85.
 
-- [gfx1100](gfx1100/README.md)
-- [gfx1151 — AMD Radeon 8060S](gfx1151/README.md)
-- [gfx1201 — Radeon AI PRO R9700](gfx1201/README.md)
+## Copy a profile into a checkout
 
-The [project README](../README.md) includes the current gfx1151 quick start
-and verification summary. GPU-specific workspaces pin the ROCm/PyTorch stack
-and provide build tools through Pixi, while vLLM resolves its runtime
-dependencies with uv.
+Set `templates` to the location of this repository. The example selects
+the gfx1151 Python 3.14 profile from your application checkout.
 
-The manifest and scripts directly in this directory are legacy configuration.
-The old shared environment's vLLM installation and the `vllm/` and
-`vllm-pr-52619/` source trees were removed; the current gfx1151 installation
-and `perf/rocm-segmented-attn` checkout are under `gfx1151/`.
+```bash
+templates=/absolute/path/to/rocm_workspaces
+arch=gfx1151
+profile=py314
+cp -RL "$templates/10/$arch/portable/$profile/." .
+```
+
+The `-L` copies the shared ROCm helpers as regular files. Keep the
+manifest, lockfile, and `.rocm/` together when copying or refreshing a
+profile.
+
+To keep these local setup files out of application commits, add these
+patterns to the local Git exclude file once per repository. Git shares the
+file across linked worktrees.
+
+```bash
+printf '\n/pixi.toml\n/pixi.lock\n/.pixi/\n/.rocm/\n' \
+  >> "$(git rev-parse --git-path info/exclude)"
+```
+
+## Install and check the base
+
+```bash
+pixi install --locked
+pixi run --locked patch-rocprim
+pixi run --locked check-torch
+pixi shell
+```
+
+`patch-rocprim` applies a ROCm 10 device-compilation workaround inside the
+SDK prefix. It is safe to rerun after an SDK reinstall. `check-torch`
+checks the AMD Torch version and runs a tensor operation on the selected
+architecture. The gfx1152 profiles also have `check-smi` and `smoke` tasks.
+
+Pixi creates a private `.pixi/` prefix at the checkout's final path and
+shares package storage where the filesystem supports it. Copy the profile
+files when moving to another checkout or machine. Open each checkout with
+`pixi shell` and install application dependencies there. The PyPI
+constraints in `.rocm/constraints.txt` match the profile's lockfile.
+
+See the [vLLM worktree guide](gfx1151/portable/README.md) for editable
+installs and branch comparisons.

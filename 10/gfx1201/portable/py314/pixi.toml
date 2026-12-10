@@ -1,0 +1,49 @@
+[workspace]
+name = "rocm10-gfx1201-py314"
+version = "0.1.0"
+channels = ["conda-forge"]
+platforms = [{ subdir = "linux-64", glibc = "2.35" }]
+
+[dependencies]
+python = ">=3.14.4,<3.15"
+uv = "*"
+cmake = ">=3.26,<4"
+ninja = "*"
+git = "*"
+rust = "*"
+gxx_linux-64 = "14.*"
+pkg-config = "*"
+patch = "*"
+
+[pypi-options]
+index-url = "https://pypi.org/simple"
+extra-index-urls = ["https://stable.repo.amd.com/rocm/whl-next/"]
+index-strategy = "unsafe-best-match"
+
+[pypi-dependencies]
+rocm = { version = "==10.1.0", extras = ["libraries", "devel", "device-gfx1201"] }
+torch = { version = "==2.13.0+rocm10.1.0", extras = ["device-gfx1201"] }
+setuptools = ">=78.1.1,<80"
+setuptools-scm = ">=8"
+setuptools-rust = ">=1.9.0"
+packaging = ">=26.2"
+wheel = "*"
+jinja2 = ">=3.1.6"
+psutil = "*"
+pytest = "*"
+pytest-timeout = "*"
+tblib = "*"
+expecttest = "*"
+pre-commit = ">=4.5.1"
+ruff = "*"
+
+[activation]
+scripts = [".rocm/activate_rocm.sh"]
+
+[activation.env]
+PYTORCH_ROCM_ARCH = "gfx1201"
+GPU_ARCHS = "gfx1201"
+
+[tasks]
+check-torch = "python .rocm/check_torch.py"
+patch-rocprim = "python .rocm/patch_rocprim.py"
