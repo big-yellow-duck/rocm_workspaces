@@ -3,7 +3,16 @@
 Use the profile for the GPU and Python version your application needs.
 Each profile contains a Pixi manifest, a lockfile, and ROCm helpers under
 `.rocm/`. GPU checks require a host AMD driver and read/write access to
-`/dev/kfd` and the DRM render nodes. The setup uses Pixi 0.85.
+`/dev/kfd` and the DRM render nodes. The profiles were checked with Pixi 0.87.0.
+
+Older copies may warn about the `platform` field. Change just that key to
+`subdir` in the `platforms` array and run `pixi lock --check`. Keep the
+existing platform name, glibc version and lockfile. If your CLI rejects
+`subdir`, update it with `pixi self-update`.
+
+To check all portable profiles from the repository root, run
+`bash 10/scripts/check_profiles.sh`. It fails on Pixi warnings or stale
+locks and requires neither a GPU nor an environment install.
 
 ## Copy a profile into a checkout
 
