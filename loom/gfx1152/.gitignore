@@ -1,0 +1,2 @@
+# optional source checkout; the repository .gitignore covers environments
+/hrx-system/

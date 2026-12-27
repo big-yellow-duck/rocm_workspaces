@@ -1,0 +1,33 @@
+[workspace]
+name = "hrx-loom-gfx1152"
+version = "0.1.0"
+channels = ["conda-forge"]
+# Loom's wheel is manylinux_2_39; the 2.35 floor used by the 10/ profiles
+# cannot resolve it.
+platforms = [{ subdir = "linux-64", glibc = "2.39" }]
+
+# Same base as the 10/gfx1152 profiles without ROCm: Python 3.12 and a
+# C11/C++20 toolchain (GCC 14, CMake, Ninja) for optional source builds of
+# hrx-system.
+[dependencies]
+python = "3.12.*"
+uv = "*"
+cmake = ">=3.26,<4"
+ninja = "*"
+git = "*"
+gxx_linux-64 = "14.*"
+pkg-config = "*"
+patch = "*"
+
+# Loom ships its compiler, runtime, libamdf (native AMD GPU/NPU access), and
+# CLI tools inside the wheel. It needs no ROCm SDK, LLVM, or PyTorch, and no
+# activation script: the tools load their matching native libraries themselves.
+[pypi-dependencies]
+hrx-loom = { version = "==0.3.0", extras = ["hf"] }
+
+[tasks]
+check-install = "python scripts/check_loom.py"
+list-drivers = "loom-run --list_drivers"
+list-devices = "loom-run --list_devices=amdgpu"
+smoke = "python scripts/smoke_loom.py"
+first-kernel = "loom-test examples/saxpy.loom --device=amdgpu"
