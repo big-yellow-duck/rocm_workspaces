@@ -17,6 +17,10 @@ export LDFLAGS="${LDFLAGS:-} -Wl,--sysroot=${CONDA_BUILD_SYSROOT}"
 # HIP's Clang must use the same C headers and linker sysroot as Conda GCC.
 export HIPFLAGS="--sysroot=${CONDA_BUILD_SYSROOT} ${HIPFLAGS:-}"
 
+rocjitsu_bin="${PIXI_PROJECT_ROOT}/.cache/rocjitsu/install/bin"
+if [ -d "${rocjitsu_bin}" ]; then
+    export PATH="${rocjitsu_bin}:${PATH}"
+fi
 rocm_cache="${PIXI_PROJECT_ROOT}/.cache/rocm"
 export TRITON_CACHE_DIR="${rocm_cache}/triton"
 export TORCHINDUCTOR_CACHE_DIR="${rocm_cache}/torchinductor"

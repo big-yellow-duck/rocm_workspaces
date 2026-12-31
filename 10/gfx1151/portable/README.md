@@ -72,6 +72,22 @@ AITER_USE_SYSTEM_TRITON=1 PIP_CONSTRAINT="$PWD/.rocm/constraints.txt" \
   --index-strategy unsafe-best-match --editable "$aiter"
 ```
 
+## Run kernels on CPU with RocJitsu
+
+The ROCm SDK in these profiles already bundles RocJitsu 0.3.0 as `mirage`
+plus `librocjitsu.so`. For the standalone `rocjitsu` CLI, the race plugin,
+and static `rj_waitcheck`, build from the pinned `rocm-systems` source with
+this environment's GCC 14 toolchain:
+
+```bash
+pixi run --locked build-rocjitsu
+pixi run --locked check-rocjitsu
+pixi shell  # puts .cache/rocjitsu/install/bin on PATH
+rocjitsu --config .cache/rocjitsu/install/share/rocjitsu/configs/gfx1151_8060s.json \
+  --wait-checking=on --plugin race -- python -c \
+  "import torch; print(torch.randn(4, 4, device='cuda') @ torch.randn(4, 4, device='cuda'))"
+```
+
 ## Switch worktrees and compare
 
 Exit the current Pixi shell, change into the other vLLM worktree, and run

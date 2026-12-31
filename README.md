@@ -2,7 +2,9 @@
 
 Copy a locked Pixi profile into an application checkout and use `pixi shell`
 there. Each profile supplies ROCm 10.1.0, AMD PyTorch 2.13.0, GCC 14, build
-tools, and GPU checks for Linux x86-64.
+tools, and GPU checks for Linux x86-64. The gfx1151 profiles also supply a
+from-source RocJitsu build (`build-rocjitsu`/`check-rocjitsu` tasks); the
+SDK-bundled `mirage` emulator needs no build.
 
 | GPU target | Python 3.12 | Python 3.14 |
 | --- | --- | --- |

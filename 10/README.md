@@ -52,6 +52,11 @@ pixi shell
 SDK prefix. It is safe to rerun after an SDK reinstall. `check-torch`
 checks the AMD Torch version and runs a tensor operation on the selected
 architecture. The gfx1152 profiles also have `check-smi` and `smoke` tasks.
+The gfx1151 profiles also have `build-rocjitsu` and `check-rocjitsu`: the
+former builds the RocJitsu CLI, race plugin, and `rj_waitcheck` from a pinned
+`rocm-systems` checkout into `.cache/rocjitsu/install` (the SDK's bundled
+`mirage`/`librocjitsu` need no build), and the latter runs a small emulated
+matmul with the race plugin to qualify the result.
 
 Pixi creates a private `.pixi/` prefix at the checkout's final path and
 shares package storage where the filesystem supports it. Copy the profile

@@ -14,6 +14,8 @@ rust = "*"
 gxx_linux-64 = "14.*"
 pkg-config = "*"
 patch = "*"
+zlib = "*"
+zstd = "*"
 
 [pypi-options]
 index-url = "https://pypi.org/simple"
@@ -48,3 +50,5 @@ GPU_ARCHS = "gfx1151"
 [tasks]
 check-torch = "python .rocm/check_torch.py"
 patch-rocprim = "python .rocm/patch_rocprim.py"
+build-rocjitsu = "bash .rocm/build_rocjitsu.sh"
+check-rocjitsu = "python .rocm/check_rocjitsu.py"
