@@ -8,6 +8,7 @@ SDK-bundled `mirage` emulator needs no build.
 
 | GPU target | Python 3.12 | Python 3.14 |
 | --- | --- | --- |
+| gfx950, Instinct MI350X | — | [py314](10/gfx950/portable/py314/) |
 | gfx1100 | [py312](10/gfx1100/portable/py312/) | [py314](10/gfx1100/portable/py314/) |
 | gfx1151, Radeon 8060S | [py312](10/gfx1151/portable/py312/) | [py314](10/gfx1151/portable/py314/) |
 | gfx1152, Radeon 860M | [py312](10/gfx1152/portable/py312/) | [py314](10/gfx1152/portable/py314/) |

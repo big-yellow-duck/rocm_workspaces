@@ -5,6 +5,11 @@ Each profile contains a Pixi manifest, a lockfile, and ROCm helpers under
 `.rocm/`. GPU checks require a host AMD driver and read/write access to
 `/dev/kfd` and the DRM render nodes. The profiles were checked with Pixi 0.87.0.
 
+The gfx950 Python 3.14 profile targets CDNA 4 and was tested on an
+Instinct MI350X. It includes the gfx950 device packages and FlyDSL 0.5.5.
+For kernel traces, use `pixi run --locked rocprofv3` to load the profiler
+from the same ROCm distribution as the application.
+
 Older copies may warn about the `platform` field. Change just that key to
 `subdir` in the `platforms` array and run `pixi lock --check`. Keep the
 existing platform name, glibc version and lockfile. If your CLI rejects
